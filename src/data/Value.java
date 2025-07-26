@@ -2,7 +2,6 @@ package data;
 
 public enum Value {
     JOKER,
-    ACE,
     TWO,
     THREE,
     FOUR,
@@ -14,7 +13,8 @@ public enum Value {
     TEN,
     JACK,
     QUEEN,
-    KING;
+    KING,
+    ACE;
 
     @Override
     public String toString() {
