@@ -1,10 +1,20 @@
-package data;
+package com.anthony.cardGames.data;
 
-public enum Suit {
-    HEARTS,
-    CLUBS,
-    DIAMONDS,
-    SPADES;
+public enum Value {
+    JOKER,
+    TWO,
+    THREE,
+    FOUR,
+    FIVE,
+    SIX,
+    SEVEN,
+    EIGHT,
+    NINE,
+    TEN,
+    JACK,
+    QUEEN,
+    KING,
+    ACE;
 
     @Override
     public String toString() {

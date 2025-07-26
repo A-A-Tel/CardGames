@@ -1,7 +1,7 @@
-package games;
+package com.anthony.cardGames.games;
 
-import data.Card;
-import data.Value;
+import com.anthony.cardGames.data.Card;
+import com.anthony.cardGames.data.Value;
 
 import java.util.*;
 
@@ -31,27 +31,28 @@ public class Blackjack extends CardGame {
         return score;
     }
 
+    private void printScore(List<Card> hand) {
+        System.out.println("Score: " + calculateScore(hand));
+        printHand(hand);
+        System.out.println();
+    }
+
     private void playHand(ArrayList<Card> hand, Queue<Card> playDeck) {
 
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Do you want to hit? y/n");
+        System.out.println("Your hand: ");
         printScore(hand);
 
-        while (calculateScore(hand) <= 21 && "y".equalsIgnoreCase(sc.nextLine())) {
+        while (calculateScore(hand) < 21 && "y".equalsIgnoreCase(sc.nextLine())) {
             System.out.println("Do you want to hit? y/n");
             hand.add(playDeck.poll());
             printScore(hand);
         }
     }
 
-    private void printScore(List<Card> hand) {
-        System.out.println("Your hand (" + calculateScore(hand) + "): ");
-        printHand(hand);
-        System.out.println();
-    }
-
-    private void playDealer(ArrayList<Card> hand, Queue<Card> playDeck, int playerScore) {
+    private void playHandDealer(ArrayList<Card> hand, Queue<Card> playDeck, int playerScore) {
 
         int score = calculateScore(hand);
 
@@ -64,13 +65,11 @@ public class Blackjack extends CardGame {
             System.out.println("Dealer's hand: ");
             printScore(hand);
 
-
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-
 
             score = calculateScore(hand);
         }
@@ -86,9 +85,7 @@ public class Blackjack extends CardGame {
         Collections.shuffle(cards);
         Queue<Card> playDeck = new LinkedList<>(cards);
 
-        ArrayList<Card>
-                dealerHand = new ArrayList<>(),
-                playerHand = new ArrayList<>();
+        ArrayList<Card> dealerHand = new ArrayList<>(), playerHand = new ArrayList<>();
 
         // Correct blackjack dealing order
         playerHand.add(playDeck.poll());
@@ -114,7 +111,7 @@ public class Blackjack extends CardGame {
             return;
         }
 
-        playDealer(dealerHand, playDeck, playerScore);
+        playHandDealer(dealerHand, playDeck, playerScore);
 
         dealerScore = calculateScore(dealerHand);
 
@@ -122,11 +119,9 @@ public class Blackjack extends CardGame {
             System.out.println("Dealer's bust!");
         } else if (dealerScore == playerScore) {
             System.out.println("Tied!");
-        }
-        else if (dealerScore > playerScore) {
+        } else if (dealerScore > playerScore) {
             System.out.println("Dealer's won!");
-        }
-        else {
+        } else {
             System.out.println("You won!");
         }
     }

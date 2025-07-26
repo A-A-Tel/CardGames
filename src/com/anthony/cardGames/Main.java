@@ -1,5 +1,6 @@
-import data.Card;
-import games.Blackjack;
+package com.anthony.cardGames;
+
+import com.anthony.cardGames.games.Blackjack;
 
 public class Main {
 

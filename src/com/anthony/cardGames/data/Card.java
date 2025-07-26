@@ -1,4 +1,4 @@
-package data;
+package com.anthony.cardGames.data;
 
 public class Card {
 

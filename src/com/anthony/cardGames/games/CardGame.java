@@ -1,7 +1,7 @@
-package games;
+package com.anthony.cardGames.games;
 
-import data.Card;
-import data.Value;
+import com.anthony.cardGames.data.Card;
+import com.anthony.cardGames.data.Value;
 
 import java.util.List;
 import java.util.Map;
