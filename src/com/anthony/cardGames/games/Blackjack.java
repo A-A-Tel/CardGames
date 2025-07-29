@@ -1,38 +1,18 @@
 package com.anthony.cardGames.games;
 
 import com.anthony.cardGames.data.Card;
-import com.anthony.cardGames.data.Value;
 
 import java.util.*;
 
 public class Blackjack extends CardGame {
 
     public Blackjack(int deckAmount) {
-
-        super(Card.GenerateDeck(deckAmount, 0), Map.ofEntries(Map.entry(Value.TWO, 2), Map.entry(Value.THREE, 3), Map.entry(Value.FOUR, 4), Map.entry(Value.FIVE, 5), Map.entry(Value.SIX, 6), Map.entry(Value.SEVEN, 7), Map.entry(Value.EIGHT, 8), Map.entry(Value.NINE, 9), Map.entry(Value.TEN, 10), Map.entry(Value.JACK, 10), Map.entry(Value.QUEEN, 10), Map.entry(Value.KING, 10), Map.entry(Value.ACE, 11)));
-    }
-
-    private int calculateScore(List<Card> cards) {
-        int score = 0;
-        int aceCount = 0;
-
-        for (Card card : cards) {
-            Value value = card.getValue();
-            if (value == Value.ACE) aceCount++;
-            score += cardValues.get(value);
-        }
-
-        // Blackjack allows aces to have a value of one when exceeding 21
-        while (aceCount > 0 && score > 21) {
-            score -= 10;
-            aceCount--;
-        }
-
-        return score;
+        super(Card.GenerateDeck(deckAmount, 0));
+        setMap();
     }
 
     private void printScore(List<Card> hand) {
-        System.out.println("Score: " + calculateScore(hand));
+        System.out.println("Score: " + calculateBlackjackScore(hand));
         printHand(hand);
         System.out.println();
     }
@@ -45,7 +25,7 @@ public class Blackjack extends CardGame {
         System.out.println("Your hand: ");
         printScore(hand);
 
-        while (calculateScore(hand) < 21 && "y".equalsIgnoreCase(sc.nextLine())) {
+        while (calculateBlackjackScore(hand) < 21 && "y".equalsIgnoreCase(sc.nextLine())) {
             System.out.println("Do you want to hit? y/n");
             hand.add(playDeck.poll());
             printScore(hand);
@@ -54,7 +34,7 @@ public class Blackjack extends CardGame {
 
     private void playHandDealer(ArrayList<Card> hand, Queue<Card> playDeck, int playerScore) {
 
-        int score = calculateScore(hand);
+        int score = calculateBlackjackScore(hand);
 
         System.out.println("Dealer's hand: ");
         printScore(hand);
@@ -71,9 +51,13 @@ public class Blackjack extends CardGame {
                 throw new RuntimeException(e);
             }
 
-            score = calculateScore(hand);
+            score = calculateBlackjackScore(hand);
         }
     }
+
+    private native void setMap();
+
+    private native int calculateBlackjackScore(List<Card> cards);
 
     @Override
     public void play() {
@@ -94,17 +78,17 @@ public class Blackjack extends CardGame {
         dealerHand.add(playDeck.poll());
 
         // The game may not begin if the dealer has blackjack
-        if (calculateScore(dealerHand) == 21) {
+        if (calculateBlackjackScore(dealerHand) == 21) {
             System.out.println("The dealer has blackjack!");
             return;
         }
 
-        System.out.println("Dealer's upcard is a " + dealerHand.getLast().toString() + " (" + cardValues.get(dealerHand.getLast().getValue()) + ")");
+        System.out.println("Dealer's upcard is a " + dealerHand.getLast().toString());
         System.out.println("Dealer does not have blackjack.\n");
 
         playHand(playerHand, playDeck);
 
-        playerScore = calculateScore(playerHand);
+        playerScore = calculateBlackjackScore(playerHand);
 
         if (playerScore > 21) {
             System.out.println("You're bust!");
@@ -113,7 +97,7 @@ public class Blackjack extends CardGame {
 
         playHandDealer(dealerHand, playDeck, playerScore);
 
-        dealerScore = calculateScore(dealerHand);
+        dealerScore = calculateBlackjackScore(dealerHand);
 
         if (dealerScore > 21) {
             System.out.println("Dealer's bust!");
@@ -124,5 +108,9 @@ public class Blackjack extends CardGame {
         } else {
             System.out.println("You won!");
         }
+    }
+
+    static {
+        System.loadLibrary("native");
     }
 }

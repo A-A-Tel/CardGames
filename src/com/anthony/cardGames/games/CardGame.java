@@ -10,11 +10,8 @@ public abstract class CardGame {
 
     protected final Card[] deck;
 
-    protected final Map<Value, Integer> cardValues;
-
-    protected CardGame(Card[] deck, Map<Value, Integer> cardValues) {
+    protected CardGame(Card[] deck) {
         this.deck = deck;
-        this.cardValues = cardValues;
     }
 
     public abstract void play();
