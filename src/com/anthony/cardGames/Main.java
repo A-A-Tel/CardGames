@@ -1,13 +1,14 @@
 package com.anthony.cardGames;
 
-import com.anthony.cardGames.games.Blackjack;
+import com.anthony.cardGames.games.CardGame;
+import com.anthony.cardGames.games.Toepen;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Blackjack blackjack = new Blackjack(1);
+        CardGame game = new Toepen();
 
-        blackjack.play();
+        game.play();
     }
 }

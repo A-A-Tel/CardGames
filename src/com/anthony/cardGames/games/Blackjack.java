@@ -32,7 +32,7 @@ public class Blackjack extends CardGame {
         }
     }
 
-    private void playHandDealer(ArrayList<Card> hand, Queue<Card> playDeck, int playerScore) {
+    private void dealerPlayHand(ArrayList<Card> hand, Queue<Card> playDeck, int playerScore) {
 
         int score = calculateBlackjackScore(hand);
 
@@ -46,7 +46,7 @@ public class Blackjack extends CardGame {
             printScore(hand);
 
             try {
-                Thread.sleep(1000);
+                Thread.sleep(3000);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
@@ -61,6 +61,8 @@ public class Blackjack extends CardGame {
 
     @Override
     public void play() {
+
+        System.out.println("\n\n--------------------------------\n\n");
 
         int playerScore;
         int dealerScore;
@@ -79,12 +81,12 @@ public class Blackjack extends CardGame {
 
         // The game may not begin if the dealer has blackjack
         if (calculateBlackjackScore(dealerHand) == 21) {
-            System.out.println("The dealer has blackjack!");
+            System.out.println("The dealer has blackjack!\n");
             return;
         }
 
-        System.out.println("Dealer's upcard is a " + dealerHand.getLast().toString());
-        System.out.println("Dealer does not have blackjack.\n");
+        System.out.println("Dealer does not have blackjack.");
+        System.out.println("Dealer's upcard is a " + dealerHand.getLast().toString() + "\n");
 
         playHand(playerHand, playDeck);
 
@@ -95,18 +97,18 @@ public class Blackjack extends CardGame {
             return;
         }
 
-        playHandDealer(dealerHand, playDeck, playerScore);
+        dealerPlayHand(dealerHand, playDeck, playerScore);
 
         dealerScore = calculateBlackjackScore(dealerHand);
 
         if (dealerScore > 21) {
-            System.out.println("Dealer's bust!");
+            System.out.println("Dealer's bust!\n");
         } else if (dealerScore == playerScore) {
-            System.out.println("Tied!");
+            System.out.println("Tied!\n");
         } else if (dealerScore > playerScore) {
-            System.out.println("Dealer's won!");
+            System.out.println("Dealer's won!\n");
         } else {
-            System.out.println("You won!");
+            System.out.println("You won!\n");
         }
     }
 
